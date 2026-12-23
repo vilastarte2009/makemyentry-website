@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.origine.e_pass_app",
+      "sha256_cert_fingerprints": [
+        "42:36:19:D5:4B:62:BB:AB:18:E5:CD:EA:A4:CE:C1:31:60:98:9E:8D:69:57:46:8A:2A:FA:40:BC:32:9E:BB:81"
+      ]
+    }
+  }
+]

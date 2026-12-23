@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Make My Entry</title>
+  <link rel="icon" href="/app_icon.png" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; color: #222; background: #fff8e1; }
+    .card { max-width: 420px; margin: 40px auto; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    p { color: #555; line-height: 1.45; }
+    a.btn { display: block; text-align: center; background: #f9a825; color: #111; font-weight: 600; text-decoration: none; padding: 14px 16px; border-radius: 10px; margin-top: 16px; }
+    .muted { font-size: .9rem; color: #777; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Make My Entry</h1>
+    <p id="msg">Page not found.</p>
+    <a class="btn" id="open" href="/">Go to homepage</a>
+    <p class="muted" id="hint" style="display:none">If the app does not open, install Make My Entry and tap the button again.</p>
+  </div>
+  <script>
+    // GitHub Pages serves this page for unknown paths, so it doubles as the
+    // share-link fallback for /form/<id>, /queue/<id> and /verify/<id>.
+    (function () {
+      var parts = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+      var kind = (parts[0] || '').toLowerCase();
+      var id = parts[1] || '';
+      var map = { form: 'form', queue: 'queue', verify: 'submission', submission: 'submission' };
+      var target = map[kind];
+      if (!target || !id) return;
+      var labels = { form: 'form', queue: 'queue', submission: 'data entry' };
+      var msg = document.getElementById('msg');
+      var btn = document.getElementById('open');
+      document.title = 'Open in Make My Entry';
+      msg.textContent = 'Open this ' + (labels[target] || 'item') + ' in Make My Entry to continue.';
+      document.getElementById('hint').style.display = 'block';
+      btn.textContent = 'Open in Make My Entry';
+      var path = target + '/' + encodeURIComponent(id);
+      var appUrl = 'e_pass_app://' + path;
+      var intentUrl = 'intent://' + path +
+        '#Intent;scheme=e_pass_app;package=com.origine.e_pass_app;end';
+      btn.href = /android/i.test(navigator.userAgent) ? intentUrl : appUrl;
+      window.location.href = btn.href;
+    })();
+  </script>
+</body>
+</html>
